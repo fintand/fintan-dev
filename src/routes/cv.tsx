@@ -6,7 +6,7 @@ import { seo } from '../seo'
 export const Route = createFileRoute('/cv')({
   head: () => {
     const base = seo({
-      title: 'CV — Fintan Dunleavy',
+      title: 'CV · Fintan Dunleavy',
       description:
         'CV of Fintan Dunleavy, Senior Software Engineer at Shutterstock, Dublin.',
       path: '/cv',

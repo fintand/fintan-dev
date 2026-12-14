@@ -4,7 +4,7 @@ import { seo } from '../seo'
 export const Route = createFileRoute('/')({
   head: () =>
     seo({
-      title: 'Fintan Dunleavy — Software Engineer, Dublin',
+      title: 'Fintan Dunleavy · Software Engineer, Dublin',
       description:
         'Senior Software Engineer at Shutterstock. Design systems, Core Web Vitals, and accessible UI at scale.',
       path: '/',
@@ -20,7 +20,7 @@ function Home() {
     <main className="mx-auto max-w-xl px-6 py-20 leading-relaxed sm:py-28">
       <header>
         <h1 className="font-semibold text-neutral-950 dark:text-neutral-50">
-          Fintan Dunleavy —
+          Fintan Dunleavy
         </h1>
         <p className="text-neutral-500 dark:text-neutral-400">
           Software engineer.
@@ -28,7 +28,7 @@ function Home() {
       </header>
 
       <p className="mt-8">
-        I build fast, accessible web interfaces — and the design systems that
+        I build fast, accessible web interfaces and the design systems that
         keep them consistent. Senior Software Engineer at{' '}
         <a href="https://www.shutterstock.com" className={linkStyle}>
           Shutterstock
@@ -51,7 +51,7 @@ function Home() {
             Design system
           </h3>
           <p className="mt-2">
-            I built and maintain Shutterstock&rsquo;s design system — React
+            I built and maintain Shutterstock&rsquo;s design system: React
             components on Base UI and Tailwind CSS, documented in Storybook.
             Dropdowns, menus, and the shared interaction patterns that product
             teams reach for by default. The point isn&rsquo;t the component
@@ -67,10 +67,10 @@ function Home() {
           <p className="mt-2">
             I led the work that brought Core Web Vitals into the green across
             Shutterstock&rsquo;s key product surfaces. CrUX dashboards and New
-            Relic told us where the real bottlenecks were — often not where we
-            guessed — and the fixes ran from parallelising server-side requests
-            to hydration and caching changes. Field data over lab data,
-            measured before and after.
+            Relic told us where the real bottlenecks were, often not where we
+            guessed. Fixes ran from parallelising server-side requests to
+            hydration and caching changes. Field data over lab data, measured
+            before and after.
           </p>
         </article>
       </section>

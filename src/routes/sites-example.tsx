@@ -9,7 +9,7 @@ const GOOGLE_FONTS_URL =
 export const Route = createFileRoute('/sites-example')({
   head: () => {
     const base = seo({
-      title: 'Launchpad — Codex Sites example',
+      title: 'Launchpad · Codex Sites example',
       description: 'A compact internal project command center.',
       path: '/sites-example',
     })
