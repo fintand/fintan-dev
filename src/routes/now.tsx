@@ -24,9 +24,9 @@ const asOfDate = activity.asOf
 export const Route = createFileRoute('/now')({
   head: () =>
     seo({
-      title: 'Now — Fintan Dunleavy',
+      title: 'Now · Fintan Dunleavy',
       description:
-        'What Fintan is doing now — work, side projects, and this year’s riding and running, updated daily from Intervals.icu.',
+        'What Fintan is doing now: work, side projects, and this year’s riding and running, updated daily from Intervals.icu.',
       path: '/now',
     }),
   component: NowPage,
@@ -56,7 +56,7 @@ function NowPage() {
       <section className="mt-16">
         <h2 className={headingStyle}>Work</h2>
         <p className="mt-2">
-          Mostly design-system work at Shutterstock — evolving the component
+          Mostly design-system work at Shutterstock, evolving the component
           library product teams build on.
         </p>
       </section>
@@ -64,9 +64,9 @@ function NowPage() {
       <section className="mt-10">
         <h2 className={headingStyle}>Building</h2>
         <p className="mt-2">
-          This site. Rebuilt with TanStack Start — deliberately more framework
-          than a static page needs, as a learning exercise — including the
-          daily pipeline that feeds the numbers below.
+          This site. Rebuilt with TanStack Start, deliberately more framework
+          than a static page needs as a learning exercise, including the daily
+          pipeline that feeds the numbers below.
         </p>
       </section>
 
@@ -77,8 +77,7 @@ function NowPage() {
           <p className="mt-2">
             {km(activity.ytdRideKm)} ridden · {km(activity.ytdRunKm)} run
             <span className="text-neutral-500 dark:text-neutral-400">
-              {' '}
-              — as of {asOfDate}, via Intervals.icu
+              , as of {asOfDate}, via Intervals.icu
             </span>
           </p>
         ) : (

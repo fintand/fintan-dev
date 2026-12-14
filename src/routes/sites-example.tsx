@@ -1,13 +1,33 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
+import sitesExampleCss from '../sites-example.css?url'
 import { seo } from '../seo'
 
+const GOOGLE_FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap'
+
 export const Route = createFileRoute('/sites-example')({
-  head: () => seo({
-    title: 'Launchpad — Codex Sites example',
-    description: 'A compact internal project command center.',
-    path: '/sites-example',
-  }),
+  head: () => {
+    const base = seo({
+      title: 'Launchpad · Codex Sites example',
+      description: 'A compact internal project command center.',
+      path: '/sites-example',
+    })
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        {
+          rel: 'preconnect',
+          href: 'https://fonts.gstatic.com',
+          crossOrigin: 'anonymous',
+        },
+        { rel: 'stylesheet', href: GOOGLE_FONTS_URL },
+        { rel: 'stylesheet', href: sitesExampleCss },
+      ],
+    }
+  },
   component: Launchpad,
 })
 

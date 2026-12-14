@@ -3,8 +3,19 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "fintan-dev.vercel.app" }],
-      "destination": "https://fintan.dev/:path*",
+      "destination": "https://www.fintan.dev/:path*",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/favicon.svg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

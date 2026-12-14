@@ -1,18 +1,21 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { marked } from 'marked'
-import cvMarkdown from '../../content/cv.md?raw'
+import cvHtml from '../../content/cv.md?html'
+import cvCss from '../cv.css?url'
 import { seo } from '../seo'
 
-const cvHtml = marked.parse(cvMarkdown, { async: false })
-
 export const Route = createFileRoute('/cv')({
-  head: () =>
-    seo({
-      title: 'CV — Fintan Dunleavy',
+  head: () => {
+    const base = seo({
+      title: 'CV · Fintan Dunleavy',
       description:
         'CV of Fintan Dunleavy, Senior Software Engineer at Shutterstock, Dublin.',
       path: '/cv',
-    }),
+    })
+    return {
+      ...base,
+      links: [...base.links, { rel: 'stylesheet', href: cvCss }],
+    }
+  },
   component: CvPage,
 })
 
