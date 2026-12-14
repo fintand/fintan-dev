@@ -1,0 +1,4 @@
+@import 'tailwindcss/theme' reference;
+@import 'tailwindcss/utilities' layer(utilities) source(none);
+@source './routes/cv.tsx';
+@plugin '@tailwindcss/typography';

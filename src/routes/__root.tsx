@@ -5,7 +5,10 @@ import {
   HeadContent,
   Scripts,
 } from '@tanstack/react-router'
-import appCss from '../styles.css?url'
+import appCssInline from '../styles.css?inline'
+import appCssUrl from '../styles.css?url'
+
+const isDev = import.meta.env.DEV
 
 export const Route = createRootRoute({
   head: () => ({
@@ -21,9 +24,10 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: 'stylesheet', href: appCss },
+      ...(isDev ? [{ rel: 'stylesheet', href: appCssUrl }] : []),
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
     ],
+    styles: isDev ? [] : [{ children: appCssInline }],
   }),
   component: RootComponent,
 })
