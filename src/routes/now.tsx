@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import activityJson from '../../content/activity.json'
+import { km, longDate } from '../format'
 import { seo } from '../seo'
 
 // Written by the daily intervals-sync GitHub Action; null until the first run.
@@ -11,15 +12,7 @@ type ActivityStats = {
 
 const activity = activityJson as ActivityStats
 
-const km = (n: number) => `${n.toLocaleString('en-IE')} km`
-const asOfDate = activity.asOf
-  ? new Date(activity.asOf).toLocaleDateString('en-IE', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    })
-  : null
+const asOfDate = activity.asOf ? longDate(activity.asOf) : null
 
 export const Route = createFileRoute('/now')({
   head: () =>
