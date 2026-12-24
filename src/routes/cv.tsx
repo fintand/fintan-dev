@@ -1,21 +1,15 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import cvHtml from '../../content/cv.md?html'
-import cvCss from '../cv.css?url'
+import { CvArticle } from '../cv-article'
 import { seo } from '../seo'
 
 export const Route = createFileRoute('/cv')({
-  head: () => {
-    const base = seo({
+  head: () =>
+    seo({
       title: 'CV · Fintan Dunleavy',
       description:
         'CV of Fintan Dunleavy, Senior Software Engineer at Shutterstock, Dublin.',
       path: '/cv',
-    })
-    return {
-      ...base,
-      links: [...base.links, { rel: 'stylesheet', href: cvCss }],
-    }
-  },
+    }),
   component: CvPage,
 })
 
@@ -30,10 +24,7 @@ function CvPage() {
           ← fintan.dev
         </Link>
       </nav>
-      <article
-        className="prose prose-neutral break-words prose-sm sm:prose-base dark:prose-invert"
-        dangerouslySetInnerHTML={{ __html: cvHtml }}
-      />
+      <CvArticle />
     </main>
   )
 }

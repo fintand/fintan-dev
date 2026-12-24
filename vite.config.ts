@@ -33,6 +33,9 @@ export default defineConfig({
         enabled: true,
         crawlLinks: true,
       },
+      // Experimental. Puts the imported stylesheets in the prerendered HTML, so
+      // no page waits for a CSS request and the CSS stays out of the JS bundle.
+      server: { build: { inlineCss: true } },
     }),
     nitro(),
     viteReact(),
