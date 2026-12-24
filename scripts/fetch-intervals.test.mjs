@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { syncActivities } from './fetch-intervals.mjs'
 
 async function fixture(t) {
@@ -89,4 +91,13 @@ test('HTTP, network, and JSON failures preserve the previous file', async (t) =>
     await assert.rejects(syncActivities({ apiKey: 'test-key', outputUrl, now, fetchImpl }))
     assert.equal(await readFile(outputUrl, 'utf8'), previous)
   }
+})
+
+// The daily Action relies on a failed run to report a problem.
+test('the command exits with an error when the API key is missing', () => {
+  const { INTERVALS_API_KEY, ...env } = process.env
+  const script = fileURLToPath(new URL('./fetch-intervals.mjs', import.meta.url))
+  const { status, stderr } = spawnSync(process.execPath, [script], { env, encoding: 'utf8' })
+  assert.equal(status, 1)
+  assert.match(stderr, /Missing env: INTERVALS_API_KEY/)
 })

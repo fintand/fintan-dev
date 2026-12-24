@@ -9,4 +9,5 @@
 
 - Typecheck: `npm run typecheck`
 - Tests: `npm test`
-- Production build (prerenders static pages into `.output/public`): `npm run build`
+- Production build (prerenders static pages into `.output/public`, then checks that none are broken): `npm run build`
+- Copy check of the built pages (punctuation and the `/now` activity line; CI runs it, the build does not): `node scripts/check-build.mjs --copy`
