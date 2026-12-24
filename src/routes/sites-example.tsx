@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import sitesExampleCss from '../sites-example.css?url'
 import { seo } from '../seo'
 
@@ -51,9 +51,18 @@ function Launchpad() {
   const [filter, setFilter] = useState<'All' | Project['status']>('All')
   const [done, setDone] = useState<string[]>([])
   const [notice, setNotice] = useState(false)
+  const noticeTimer = useRef<number>(undefined)
   const visible = useMemo(() => projects.filter((p) => filter === 'All' || p.status === filter), [filter])
 
   const toggle = (task: string) => setDone((items) => items.includes(task) ? items.filter((x) => x !== task) : [...items, task])
+
+  const showNotice = () => {
+    window.clearTimeout(noticeTimer.current)
+    setNotice(true)
+    noticeTimer.current = window.setTimeout(() => setNotice(false), 2200)
+  }
+
+  useEffect(() => () => window.clearTimeout(noticeTimer.current), [])
 
   return (
     <main className="launchpad-shell">
@@ -70,7 +79,7 @@ function Launchpad() {
       <section className="lp-main" id="top">
         <header className="lp-topbar">
           <p>LAUNCHPAD / <span>WEEK 28</span></p>
-          <button onClick={() => { setNotice(true); window.setTimeout(() => setNotice(false), 2200) }}>+ New project</button>
+          <button onClick={showNotice}>+ New project</button>
         </header>
 
         <div className="lp-content" id="overview">
