@@ -7,10 +7,7 @@ import {
   Scripts,
   useRouter,
 } from '@tanstack/react-router'
-import appCssInline from '../styles.css?inline'
-import appCssUrl from '../styles.css?url'
-
-const isDev = import.meta.env.DEV
+import '../styles.css'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -19,11 +16,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'color-scheme', content: 'light dark' },
     ],
-    links: [
-      ...(isDev ? [{ rel: 'stylesheet', href: appCssUrl }] : []),
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    styles: isDev ? [] : [{ children: appCssInline }],
+    links: [{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,
