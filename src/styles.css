@@ -16,6 +16,11 @@
   }
 }
 
+/* Focused by script after a page change, never by the keyboard. */
+main:focus {
+  outline: none;
+}
+
 ::selection {
   background-color: var(--selection-bg);
 }
