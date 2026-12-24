@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useHydrated, useLocation } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import sitesExampleCss from '../sites-example.css?url'
 import { seo } from '../seo'
@@ -47,7 +47,17 @@ const projects: Project[] = [
   { name: 'Billing cleanup', owner: 'Dan', status: 'Shipped', progress: 100, accent: '#b774ff', due: '09 Jul' },
 ]
 
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'tasks', label: 'My tasks' },
+]
+
 function Launchpad() {
+  const hash = useLocation({ select: (location) => location.hash })
+  // The server never sees the hash, so the first render must ignore it.
+  const hydrated = useHydrated()
+  const section = hydrated && sections.some(({ id }) => id === hash) ? hash : 'overview'
   const [filter, setFilter] = useState<'All' | Project['status']>('All')
   const [done, setDone] = useState<string[]>([])
   const [notice, setNotice] = useState(false)
@@ -69,9 +79,7 @@ function Launchpad() {
       <aside className="lp-rail" aria-label="Primary navigation">
         <a className="lp-mark" href="#top" aria-label="Launchpad home">L<span>●</span></a>
         <nav>
-          <a className="active" href="#overview">Overview</a>
-          <a href="#projects">Projects</a>
-          <a href="#tasks">My tasks</a>
+          {sections.map(({ id, label }) => <a className={section === id ? 'active' : ''} aria-current={section === id ? 'location' : undefined} href={`#${id}`} key={id}>{label}</a>)}
         </nav>
         <div className="lp-person"><span>FD</span><div><b>Fintan</b><small>Admin</small></div></div>
       </aside>
