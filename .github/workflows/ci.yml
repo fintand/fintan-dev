@@ -29,6 +29,10 @@ jobs:
       - run: npm test
       - run: npm run build
 
+      # Not part of the build, so a wording change cannot block a deploy.
+      - name: Check copy in the built pages
+        run: node scripts/check-build.mjs --copy
+
       # The build regenerates the route tree, so a diff means it was not committed.
       - name: Check route tree is up to date
         run: git diff --exit-code src/routeTree.gen.ts
