@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import {
   Outlet,
   createRootRoute,
   HeadContent,
   Link,
   Scripts,
+  useRouter,
 } from '@tanstack/react-router'
 import appCssInline from '../styles.css?inline'
 import appCssUrl from '../styles.css?url'
@@ -28,7 +29,27 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 })
 
+// A client-side page change leaves focus on the body, so screen readers say
+// nothing. Moving focus to the new page's main element mimics a page load.
+function useFocusOnNavigation() {
+  const router = useRouter()
+
+  useEffect(
+    () =>
+      router.subscribe('onRendered', ({ fromLocation, toLocation, pathChanged }) => {
+        if (!fromLocation || !pathChanged || toLocation.hash) return
+        const main = document.querySelector('main')
+        if (!main) return
+        main.tabIndex = -1
+        main.focus({ preventScroll: true })
+      }),
+    [router],
+  )
+}
+
 function RootComponent() {
+  useFocusOnNavigation()
+
   return (
     <RootDocument>
       <Outlet />
@@ -50,7 +71,7 @@ function NotFound() {
       <p className="mt-8 text-neutral-500 dark:text-neutral-400">
         <Link
           to="/"
-          className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-neutral-600"
+          className="underline decoration-neutral-500 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-current dark:hover:text-neutral-50"
         >
           ← fintan.dev
         </Link>

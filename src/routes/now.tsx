@@ -33,7 +33,7 @@ function NowPage() {
       <nav className="mb-12 text-neutral-500 dark:text-neutral-400">
         <Link
           to="/"
-          className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-neutral-600"
+          className="underline decoration-neutral-500 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-current dark:hover:text-neutral-50"
         >
           ← fintan.dev
         </Link>

@@ -13,7 +13,7 @@ export const Route = createFileRoute('/')({
 })
 
 const linkStyle =
-  'underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-neutral-600'
+  'underline decoration-neutral-500 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-current dark:hover:text-neutral-50'
 
 function Home() {
   return (
