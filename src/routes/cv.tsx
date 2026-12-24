@@ -31,7 +31,7 @@ function CvPage() {
         </Link>
       </nav>
       <article
-        className="prose prose-neutral prose-sm sm:prose-base dark:prose-invert"
+        className="prose prose-neutral break-words prose-sm sm:prose-base dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: cvHtml }}
       />
     </main>

@@ -75,7 +75,7 @@ function Home() {
         </article>
       </section>
 
-      <footer className="mt-16 flex gap-5 text-neutral-500 dark:text-neutral-400">
+      <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-2 text-neutral-500 dark:text-neutral-400">
         <a href="https://github.com/fintand" className={linkStyle}>
           github
         </a>
