@@ -14,11 +14,15 @@ async function json(res, label) {
 }
 
 const rideTypes = new Set([
+  'cyclocross',
   'ebikeride',
+  'emountainbikeride',
   'gravelride',
   'handcycle',
   'mountainbikeride',
   'ride',
+  'trackride',
+  'velomobile',
   'virtualride',
 ])
 const runTypes = new Set(['run', 'trailrun', 'virtualrun'])

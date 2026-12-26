@@ -39,6 +39,26 @@ test('writes rounded totals, normalizes types, and queries only through today', 
   assert.deepEqual(JSON.parse(await readFile(outputUrl, 'utf8')), data)
 })
 
+test('counts every supported activity type in the right total', async (t) => {
+  const { outputUrl } = await fixture(t)
+  const rides = [
+    'Cyclocross', 'EBikeRide', 'EMountainBikeRide', 'GravelRide', 'Handcycle', 'MountainBikeRide',
+    'Ride', 'TrackRide', 'Velomobile', 'VirtualRide',
+  ]
+  const runs = ['Run', 'TrailRun', 'VirtualRun']
+  const cases = [
+    ...rides.map((type) => [type, 1, 0]),
+    ...runs.map((type) => [type, 0, 1]),
+    ['Swim', 0, 0],
+  ]
+  for (const [type, ytdRideKm, ytdRunKm] of cases) {
+    const data = await syncActivities({
+      apiKey: 'test-key', outputUrl, now, fetchImpl: response([{ type, distance: 1000 }]),
+    })
+    assert.deepEqual(data, { ytdRideKm, ytdRunKm, asOf: '2026-10-03' }, type)
+  }
+})
+
 test('an empty successful response writes zero totals', async (t) => {
   const { outputUrl } = await fixture(t)
   assert.deepEqual(await syncActivities({ apiKey: 'test-key', outputUrl, now, fetchImpl: response([]) }),

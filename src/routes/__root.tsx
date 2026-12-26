@@ -3,6 +3,7 @@ import {
   Outlet,
   createRootRoute,
   HeadContent,
+  Link,
   Scripts,
 } from '@tanstack/react-router'
 import appCssInline from '../styles.css?inline'
@@ -16,12 +17,6 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'color-scheme', content: 'light dark' },
-      { title: 'Fintan Dunleavy · Software Engineer, Dublin' },
-      {
-        name: 'description',
-        content:
-          'Senior Software Engineer at Shutterstock. Design systems, Core Web Vitals, and accessible UI at scale.',
-      },
     ],
     links: [
       ...(isDev ? [{ rel: 'stylesheet', href: appCssUrl }] : []),
@@ -30,6 +25,7 @@ export const Route = createRootRoute({
     styles: isDev ? [] : [{ children: appCssInline }],
   }),
   component: RootComponent,
+  notFoundComponent: NotFound,
 })
 
 function RootComponent() {
@@ -37,6 +33,29 @@ function RootComponent() {
     <RootDocument>
       <Outlet />
     </RootDocument>
+  )
+}
+
+// Sets its own title because no route head runs for an unknown URL.
+function NotFound() {
+  return (
+    <main className="mx-auto max-w-xl px-6 py-20 leading-relaxed sm:py-28">
+      <title>Page not found · Fintan Dunleavy</title>
+      <h1 className="font-semibold text-neutral-950 dark:text-neutral-50">
+        Page not found
+      </h1>
+      <p className="text-neutral-500 dark:text-neutral-400">
+        There&rsquo;s nothing at this address.
+      </p>
+      <p className="mt-8 text-neutral-500 dark:text-neutral-400">
+        <Link
+          to="/"
+          className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-neutral-600"
+        >
+          ← fintan.dev
+        </Link>
+      </p>
+    </main>
   )
 }
 
