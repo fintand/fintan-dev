@@ -16,7 +16,7 @@ React, Next.js, TypeScript, Tailwind CSS, Material UI, Storybook, TanStack Query
 ### **Shutterstock**
 
 Senior Software Engineer  
-May 2021 \- Present
+May 2021 to Present
 
 Shutterstock is a global provider of licensed images, videos, music, and creative tools.
 
@@ -32,7 +32,7 @@ Shutterstock is a global provider of licensed images, videos, music, and creativ
 * Strengthened engineering capability by mentoring engineers, leading onboarding, contributing to recruitment processes, and supporting hiring decisions through technical interviews.
 
 Software Engineer  
-May 2019 \- May 2021
+May 2019 to May 2021
 
 * Built and evolved customer-facing Shutterstock product features using React, Next.js, TypeScript, Node.js, and modern frontend tooling.  
 * Developed and updated API endpoints using Node.js and Express to support product features and frontend workflows.  
@@ -43,7 +43,7 @@ May 2019 \- May 2021
 ### **Celtech Software**
 
 Front End Developer  
-October 2016 \- May 2019
+October 2016 to May 2019
 
 Celtech Software is a retail software company known for real-time retail systems used across the UK and Ireland.
 
@@ -58,7 +58,7 @@ Celtech Software is a retail software company known for real-time retail systems
 ### **Canadian Tire**
 
 Web Application Developer  
-September 2014 \- August 2016
+September 2014 to August 2016
 
 Canadian Tire is a leading Canadian retailer with over 500 stores and a large online presence.
 
@@ -72,12 +72,12 @@ Canadian Tire is a leading Canadian retailer with over 500 stores and a large on
 ### **CityLearning**
 
 Web Developer Intern  
-April 2013 \- October 2013
+April 2013 to October 2013
 
 ## **Education**
 
 ### **Dublin City University**
 
 BSc. Computer Applications, Software Engineering  
-2009 \- 2014
+2009 to 2014
 
